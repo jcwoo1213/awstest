@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>심플 게시판</title>
+    <style>
+      /* 1. 기본 폰트 및 배경 설정 */
+      body {
+        font-family:
+          "Pretendard",
+          -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          Roboto,
+          sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+
+      #show {
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 800px;
+      }
+
+      p {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin: 30px 0 15px 0;
+        padding-left: 10px;
+        border-left: 4px solid #007bff;
+      }
+
+      /* 2. 테이블 스타일링 */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 15px;
+      }
+
+      th,
+      td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+      }
+
+      thead th {
+        background-color: #f1f3f5;
+        color: #495057;
+      }
+
+      /* 3. 입력창 스타일 */
+      input[type="text"],
+      input[type="datetime"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-sizing: border-box; /* 패딩 포함 너비 계산 */
+        transition: border-color 0.2s;
+      }
+
+      input[type="text"]:focus {
+        border-color: #007bff;
+        outline: none;
+      }
+
+      /* 읽기 전용 입력창 */
+      input[readonly] {
+        background-color: #f8f9fa;
+        border-color: #eee;
+        color: #6c757d;
+      }
+
+      /* 4. 버튼 스타일 */
+      button {
+        background-color: #007bff;
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        width: 100%;
+        transition: background 0.2s;
+      }
+
+      button:hover {
+        background-color: #0056b3;
+      }
+
+      /* 5. 게시글 조회 영역 (Label) */
+      label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 500;
+      }
+
+      label input {
+        margin-top: 5px;
+      }
+
+      /* 삭제 버튼 (테이블 내) */
+      .del-btn {
+        background-color: #ff4d4f;
+        padding: 5px 10px;
+        font-size: 0.8rem;
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="show">
+      <p>게시글 등록</p>
+      <table>
+        <tbody>
+          <tr>
+            <th>제목</th>
+            <td>
+              <input type="text" id="title" placeholder="제목을 입력하세요" />
+            </td>
+          </tr>
+          <tr>
+            <th>작성자</th>
+            <td><input type="text" id="writer" placeholder="작성자 이름" /></td>
+          </tr>
+          <tr>
+            <th>내용</th>
+            <td>
+              <input type="text" id="content" placeholder="내용을 입력하세요" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" onclick="submit()">등록하기</button>
+
+      <p>게시글 목록</p>
+      <table>
+        <thead>
+          <tr>
+            <th>번호</th>
+            <th>제목</th>
+            <th>작성자</th>
+            <th>작성일시</th>
+            <th>관리</th>
+          </tr>
+        </thead>
+        <tbody id="blist"></tbody>
+      </table>
+
+      <p>게시글 조회</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px">
+        <label>번호<input type="text" id="selNo" readonly /></label>
+        <label
+          >작성일시<input type="datetime" id="selRegdate" readonly
+        /></label>
+        <label style="grid-column: span 2"
+          >제목<input type="text" id="selTitle" readonly
+        /></label>
+        <label style="grid-column: span 2"
+          >작성자<input type="text" id="selWriter" readonly
+        /></label>
+        <label style="grid-column: span 2"
+          >내용<input type="text" id="selContent" readonly
+        /></label>
+      </div>
+
+      <script src="js/get.js"></script>
+    </div>
+  </body>
+</html>
